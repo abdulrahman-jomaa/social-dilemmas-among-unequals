@@ -1,0 +1,53 @@
+/* Glossary: key -> [term, definition]. Used for hover tooltips (<span class="g" data-g="key">),
+   the glossary list and the flashcards. Definitions may contain KaTeX \( \) math. */
+(function () {
+  const G = window.SDU.glossary;
+  const add = (k, term, def) => { G[k] = [term, def]; };
+
+  add('social dilemma', 'Social dilemma', 'A situation where each individual is better off acting selfishly (e.g. not contributing), but the group as a whole is better off if everybody cooperates. Formally the paper uses properties C, PE, IF and OC.');
+  add('pgg', 'Public goods game (PGG)', 'Each player i contributes a fraction \\(x_i\\) of an endowment \\(e_i\\) to a pot; contributions are multiplied (here by a player-specific \\(r_i\\)) and shared equally among all n players. Payoff \\(u_i = \\tfrac1n\\sum_j r_j e_j x_j + (1-x_i)e_i\\).');
+  add('endowment', 'Endowment \\(e_i\\)', 'The resources a player can contribute each round. Normalised so that \\(\\sum_i e_i = 1\\) in the model; 100 tokens per pair in the experiment.');
+  add('productivity', 'Productivity \\(r_i\\)', 'The factor by which player i\'s contribution is multiplied before being shared. Condition \\(1 < r_i < n\\) makes the linear PGG a social dilemma.');
+  add('benefit', 'Benefit share \\(q_i\\)', 'In the "unequal benefits" variant, the fraction of the pot that goes to player i (instead of 1/n).');
+  add('mpcr', 'Marginal per-capita return (MPCR)', 'The return to a player from one unit they contribute themselves: \\(r_i/n\\) in the linear PGG. Below 1 → contributing is individually costly.');
+  add('full cooperation', 'Full cooperation', 'Every player contributes the whole endowment every round: \\(x = \\mathbf{1}\\).');
+  add('feasible', 'Feasible (cooperation)', 'Full cooperation is feasible if it can be sustained as a subgame-perfect equilibrium of the repeated game, i.e. no player wants to deviate even when deviators are punished with eternal defection. Prop. 1: \\(\\delta\\,(u_i(\\mathbf 1_{-i})-u_i(\\mathbf 0)) \\ge u_i(\\mathbf 1_{-i})-u_i(\\mathbf 1)\\) for all i.');
+  add('eu', 'Feasible set \\(E_u(\\delta)\\)', 'The set of endowment distributions for which full cooperation is feasible at continuation probability δ.');
+  add('delta', 'Continuation probability δ', 'Probability that another round follows the current one. Expected number of rounds \\(1/(1-\\delta)\\). Equivalently a discount factor.');
+  add('discounting', 'Discounted payoff', 'Payoff of the repeated game \\(\\pi = (1-\\delta)\\sum_{t\\ge0}\\delta^t u(t)\\): a weighted average of the per-round payoffs.');
+  add('grim', 'Grim trigger', 'Cooperate until anyone defects, then defect forever. The harshest punishment; used to characterise feasibility.');
+  add('tft', 'Tit-for-Tat (TFT)', 'Start by cooperating, then copy what the co-player did last round. Memory-1 vector (1; 1, 0, 1, 0).');
+  add('wsls', 'Win-Stay Lose-Shift (WSLS)', 'Repeat your previous action if the outcome was good (CC or DC from your perspective), switch otherwise. Memory-1 vector (1; 1, 0, 0, 1). Error-correcting; favoured by evolution in the paper.');
+  add('alld', 'Always defect (ALLD)', 'Never contribute. The unique Nash equilibrium of the one-shot linear PGG.');
+  add('nash', 'Nash equilibrium', 'A strategy profile where no player can gain by changing only their own strategy.');
+  add('spe', 'Subgame-perfect equilibrium (SPE)', 'A strategy profile that is a Nash equilibrium in every subgame, i.e. after every possible history — threats must be credible.');
+  add('one-shot deviation', 'One-shot deviation principle', 'In discounted games, a profile is subgame perfect iff no player can gain by deviating in a single period and then returning to the strategy. Used in the proof of Prop. 1.');
+  add('memory-1', 'Memory-1 strategy', 'A strategy whose action depends only on the outcome of the previous round. For two players and two actions: a vector \\((p_0; p_{CC}, p_{CD}, p_{DC}, p_{DD})\\).');
+  add('reactive', 'Reactive strategy', 'A memory-1 strategy that only reacts to the co-player\'s last action (not one\'s own), e.g. TFT.');
+  add('markov chain', 'Markov chain', 'A random process where the next state depends only on the current state. The repeated game between two memory-1 strategies is a Markov chain on the outcomes of a round.');
+  add('stationary', 'Stationary distribution', 'A probability vector v with \\(vM = v\\); describes the long-run frequency of each state. Unique when the chain is ergodic (e.g. with errors ε > 0).');
+  add('errors', 'Implementation errors ε', 'With probability ε a player\'s intended action is replaced by a random/other action. Makes the Markov chain ergodic and punishes unforgiving strategies like Grim.');
+  add('introspection', 'Introspection dynamics', 'An evolutionary learning process: at each step one randomly chosen player compares their current strategy with a randomly chosen alternative and switches with a probability given by the Fermi function.');
+  add('fermi', 'Fermi function', 'Switching probability \\(\\rho = 1/(1+e^{-s(\\pi_{new}-\\pi_{old})})\\). s = 0: random switching; s → ∞: always switch to better, never to worse.');
+  add('selection strength', 'Selection strength s', 'Parameter of the Fermi function. The paper uses s = 1000 (strong selection).');
+  add('invariant', 'Invariant distribution', 'The long-run distribution of the evolutionary process over strategy profiles; computed exactly for 16 pure strategies (256 profiles) as the left eigenvector of the transition matrix.');
+  add('ess', 'Evolutionary stability', 'A strategy profile that can resist invasion by alternative strategies under the dynamics. Props. 10–11 study when WSLS/ALLD are stable.');
+  add('fsa', 'Finite-state automaton (FSA)', 'A strategy with internal states; each state prescribes an action, and transitions depend on the co-player\'s action. Can represent strategies with memory longer than 1.');
+  add('mann-whitney', 'Mann–Whitney U / rank-sum test', 'Non-parametric test of whether two independent samples come from the same distribution, based on ranks. Used to compare treatments (unit = group).');
+  add('wilcoxon', 'Wilcoxon signed-rank test', 'Non-parametric test for paired samples (e.g. player 1 vs player 2 in the same group).');
+  add('bonferroni', 'Bonferroni correction', 'With k tests, use significance level α/k (or multiply p by k) to control the family-wise error rate.');
+  add('fisher', 'Fisher exact test', 'Exact test of independence in a contingency table; used for drop-out rates across treatments (p = 0.531).');
+  add('missforest', 'missForest', 'A random-forest-based imputation method used for the few missing decisions of participants who dropped out (NRMSE = 0.000016).');
+  add('treatment', 'Treatment', 'An experimental condition. Five treatments: (1) full equality, (2) endowment inequality, (3) productivity inequality, (4) aligned (more productive player richer), (5) misaligned (more productive player poorer).');
+  add('reciprocity', 'Conditional cooperation / reciprocity', 'In the experiment: share of rounds where a player\'s contribution moves in the same direction as the co-player\'s previous contribution.');
+  add('relative contribution', 'Relative contribution', 'Contribution as a fraction of one\'s own endowment, \\(x_i \\in [0,1]\\). The absolute contribution is \\(x_i e_i\\).');
+  add('twofold', 'Twofold advantage', 'A player who is both more productive and richer; the paper shows that aligning endowment with productivity maximises cooperation.');
+  add('ic', 'Individual-contribution property (IF)', 'Property IF: each player prefers not to contribute themselves, whatever others do (the incentive to free-ride).');
+  add('oc', 'Others\' contributions (OC)', 'Property OC: a player benefits from others contributing more.');
+  add('pe', 'Pareto efficiency (PE)', 'Property PE: full cooperation gives every player more than full defection.');
+  add('linear', 'Linear game', 'A game where payoffs are linear in the contributions; covers the PGG with unequal productivities or benefits. Nonlinear: e.g. eq. (5)–(6) with diminishing returns.');
+  add('critical delta', 'Critical continuation probability', 'The smallest δ for which full cooperation is feasible: \\(\\delta_i = \\frac{u_i(1_{-i})-u_i(1)}{u_i(1_{-i})-u_i(0)}\\) for each player, and the max over players.');
+  add('sophie', 'SoPHIE', 'The software platform for interactive economics experiments used to run the online experiment.');
+  add('mturk', 'Amazon Mechanical Turk (MTurk)', 'The crowdsourcing platform used to recruit 436 participants.');
+  add('ergodic', 'Ergodic', 'A Markov chain where every state can be reached from every other; it then has a unique stationary distribution independent of the initial state.');
+})();
